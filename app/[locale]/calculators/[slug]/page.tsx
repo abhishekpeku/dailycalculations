@@ -227,8 +227,8 @@ export default async function CalculatorPage({
 
           {content ? <FormulaSection title={t('formulaTitle')} formula={content.formula} /> : null}
           {content ? <WorkedExampleSection title={t('workedExampleTitle')} example={content.workedExample} /> : null}
-          {content?.commonValues ? <CommonValuesSection title={t('commonValuesTitle')} commonValues={content.commonValues} /> : null}
-          {content?.referenceTable ? <ReferenceTableSection title={t('referenceTableTitle')} referenceTable={content.referenceTable} /> : null}
+          {content?.commonValues ? <CommonValuesSection title={content.commonValues.title} commonValues={content.commonValues} /> : null}
+          {content?.referenceTable ? <ReferenceTableSection title={content.referenceTable.title} referenceTable={content.referenceTable} /> : null}
           {content ? <WatchOutSection title={t('watchOutTitle')} items={content.watchOut} /> : null}
 
           <FaqSection

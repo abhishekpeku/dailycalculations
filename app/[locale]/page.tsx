@@ -228,7 +228,7 @@ export default async function HomePage({
                   className={`flex flex-col justify-between rounded-3xl p-5 transition hover:-translate-y-0.5 dark:bg-slate-900 dark:ring-1 dark:ring-white/10 ${tint} ${index === POPULAR.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''}`}
                 >
                   <div className="flex items-center gap-3">
-                    <GlyphBadge glyph={calculator.glyph} color={theme.color} size={56} />
+                    <GlyphBadge glyph={calculator.glyph} color={theme.color} size={56} variant="solid" />
                     <h3 className="text-base font-semibold text-[#1D1D1F] dark:text-white">{calculator.title}</h3>
                   </div>
                   <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#515154] dark:text-slate-300">

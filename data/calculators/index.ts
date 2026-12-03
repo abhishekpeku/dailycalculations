@@ -7,6 +7,7 @@ import { homeCalculators } from './home.ts';
 import { autoCalculators } from './auto.ts';
 import { shoppingCalculators } from './shopping.ts';
 import { timeCalculators } from './time.ts';
+import { ageCalculator } from './time/age.ts';
 import { travelCalculators } from './travel.ts';
 import { workCalculators } from './work.ts';
 import { measurementsCalculators } from './measurements.ts';
@@ -608,7 +609,7 @@ export const calculators: CalculatorConfig[] = [
   ...homeCalculators,
   ...autoCalculators,
   ...shoppingCalculators,
-  ...timeCalculators,
+  ...timeCalculators.map((calculator) => calculator.id === ageCalculator.id ? ageCalculator : calculator),
   ...travelCalculators,
   ...workCalculators,
   ...measurementsCalculators,

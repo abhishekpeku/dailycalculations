@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import CalculatorSearch from '@/components/CalculatorSearch';
+import AgeCalculator from '@/components/AgeCalculator';
 import IconTile, { type TileColor } from '@/components/IconTile';
 import GlyphBadge from '@/components/GlyphBadge';
 import { calculators, categories, findCalculator } from '@/data/calculators';
@@ -85,19 +86,19 @@ const POPULAR_TINT: Partial<Record<TileColor, string>> = {
   pink: 'bg-[#FDECEF]',
   red: 'bg-[#FDEDEB]',
   purple: 'bg-[#F4EAFB]',
-  orange: 'bg-[#FFF3E0]'
+  orange: 'bg-[#FFF3E0]',
+  indigo: 'bg-[#EEEDFF]'
 };
 
-// The first entry renders as the large green feature card; the rest as small tinted cards.
-// `example` must be unit/currency-neutral (the site is region-aware) — verified by hand:
-// 26.2 mi = 42.16 km (1 mi = 1.609344 km), 15% of 80 = 12. Cards with no `example` show the
-// calculator's own description instead.
+// Keep the expanded popular-tools selection, rendered with the homepage's existing green
+// feature card and tinted calculator cards. Examples stay unit/currency-neutral.
 const POPULAR = [
   { id: 'mortgage-calculator' },
   { id: 'bmi-calculator' },
   { id: 'sales-tax-calculator' },
+  { id: 'percentage-calculator', example: '15% of 80 = 12' },
   { id: 'miles-to-kilometers-converter', example: '26.2 mi = 42.16 km' },
-  { id: 'percentage-calculator', example: '15% of 80 = 12' }
+  { id: 'date-difference-calculator' }
 ];
 
 export default async function HomePage({
@@ -118,33 +119,37 @@ export default async function HomePage({
   return (
     <div className="bg-[#F5F5F7] dark:bg-slate-950">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <section className="py-6 text-center sm:py-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#0066CC] dark:text-brand-300">{t('eyebrow')}</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#1D1D1F] dark:text-white sm:text-5xl">{t('headline')}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#515154] dark:text-slate-300">
-            {t('subtitle', { count: moreCount })}
-          </p>
+        <section className="grid items-center gap-8 py-6 text-left sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.9fr)] lg:gap-10">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#0066CC] dark:text-brand-300">{t('eyebrow')}</p>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#1D1D1F] dark:text-white sm:text-5xl">{t('headline')}</h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#515154] dark:text-slate-300">
+              {t('subtitle', { count: moreCount })}
+            </p>
 
-          <div className="relative mx-auto mt-8 max-w-xl">
-            <CalculatorSearch
-              calculators={searchItems}
-              searchLabel={tSearch('label')}
-              searchPlaceholder={tSearch('placeholder')}
-              noResultsLabel={tSearch('noResults')}
-            />
+            <div className="relative mt-8 max-w-xl">
+              <CalculatorSearch
+                calculators={searchItems}
+                searchLabel={tSearch('label')}
+                searchPlaceholder={tSearch('placeholder')}
+                noResultsLabel={tSearch('noResults')}
+              />
+            </div>
+
+            <p className="mt-5 text-sm text-[#6E6E73] dark:text-slate-400">
+              {t('tryLabel')}{' '}
+              {TRY_LINKS.map((link, index) => (
+                <span key={link.id}>
+                  {index > 0 && <span className="mx-1.5">·</span>}
+                  <Link href={`/calculators/${link.id}`} className="font-medium text-[#0066CC] transition hover:underline dark:text-brand-300">
+                    {link.label}
+                  </Link>
+                </span>
+              ))}
+            </p>
           </div>
 
-          <p className="mt-5 text-sm text-[#6E6E73] dark:text-slate-400">
-            {t('tryLabel')}{' '}
-            {TRY_LINKS.map((link, index) => (
-              <span key={link.id}>
-                {index > 0 && <span className="mx-1.5">·</span>}
-                <Link href={`/calculators/${link.id}`} className="font-medium text-[#0066CC] transition hover:underline dark:text-brand-300">
-                  {link.label}
-                </Link>
-              </span>
-            ))}
-          </p>
+          <AgeCalculator compact />
         </section>
 
         <section className="mt-6 space-y-4">
@@ -220,10 +225,10 @@ export default async function HomePage({
                 <Link
                   key={card.id}
                   href={`/calculators/${card.id}`}
-                  className={`flex flex-col justify-between rounded-3xl p-5 transition hover:-translate-y-0.5 dark:bg-slate-900 dark:ring-1 dark:ring-white/10 ${tint}`}
+                  className={`flex flex-col justify-between rounded-3xl p-5 transition hover:-translate-y-0.5 dark:bg-slate-900 dark:ring-1 dark:ring-white/10 ${tint} ${index === POPULAR.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''}`}
                 >
                   <div className="flex items-center gap-3">
-                    <GlyphBadge glyph={calculator.glyph} color={theme.color} size={56} />
+                    <GlyphBadge glyph={calculator.glyph} color={theme.color} size={56} variant="solid" />
                     <h3 className="text-base font-semibold text-[#1D1D1F] dark:text-white">{calculator.title}</h3>
                   </div>
                   <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#515154] dark:text-slate-300">

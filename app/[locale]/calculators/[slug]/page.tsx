@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { setRequestLocale } from 'next-intl/server';
 import BreakdownCalculator from '@/components/BreakdownCalculator';
+import AgeCalculator from '@/components/AgeCalculator';
 import CurrencyConverter from '@/components/CurrencyConverter';
 import TextToolsCalculator from '@/components/TextToolsCalculator';
 import PomodoroTimer from '@/components/PomodoroTimer';
@@ -103,7 +104,7 @@ export default async function CalculatorPage({
   // The hand-built (type C) widgets render as one box, not the inputs/result split — "How it
   // works"/contents go in a plain row below them (see the tocItems render below), not into the
   // belowInputs/belowResult slots SolverCalculator/BreakdownCalculator accept.
-  const isCustomWidget = ['currency-converter', 'character-counter', 'hashtag-counter', 'word-counter-calculator', 'syllable-counter-calculator', 'pomodoro-timer', 'timezone-meeting-planner', 'scientific-calculator', 'love-calculator', 'iban-calculator', 'password-strength-checker'].includes(slug);
+  const isCustomWidget = ['age-calculator', 'currency-converter', 'character-counter', 'hashtag-counter', 'word-counter-calculator', 'syllable-counter-calculator', 'pomodoro-timer', 'timezone-meeting-planner', 'scientific-calculator', 'love-calculator', 'iban-calculator', 'password-strength-checker'].includes(slug);
 
   const howItWorksCard = (
     <HowItWorksCard
@@ -126,7 +127,8 @@ export default async function CalculatorPage({
   // — rather than a separate row pinned to start below whichever column is taller.
   const widget = solver ? (
     <SolverCalculator calculatorId={calculator.id} belowInputs={tocItems ? howItWorksCard : undefined} belowResult={tocItems ? tableOfContents : undefined} />
-  ) : slug === 'currency-converter' ? <CurrencyConverter /> :
+  ) : slug === 'age-calculator' ? <AgeCalculator /> :
+    slug === 'currency-converter' ? <CurrencyConverter /> :
     slug === 'character-counter' ? <TextToolsCalculator mode="character" /> :
     slug === 'hashtag-counter' ? <TextToolsCalculator mode="hashtag" /> :
     slug === 'word-counter-calculator' ? <TextToolsCalculator mode="word" /> :
@@ -186,8 +188,8 @@ export default async function CalculatorPage({
           <div>
             {widget}
             {isCustomWidget ? (
-              <div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-2 print:hidden">
-                {howItWorksCard}
+              <div className={`mt-3 grid grid-cols-1 gap-6 print:hidden ${slug === 'age-calculator' ? 'lg:grid-cols-1' : 'lg:grid-cols-2'}`}>
+                {slug === 'age-calculator' ? null : howItWorksCard}
                 {tableOfContents}
               </div>
             ) : null}

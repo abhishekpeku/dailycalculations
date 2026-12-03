@@ -7,6 +7,7 @@ import { homeCalculators } from './home.ts';
 import { autoCalculators } from './auto.ts';
 import { shoppingCalculators } from './shopping.ts';
 import { timeCalculators } from './time.ts';
+import { ageCalculator } from './time/age.ts';
 import { travelCalculators } from './travel.ts';
 import { workCalculators } from './work.ts';
 import { measurementsCalculators } from './measurements.ts';
@@ -213,7 +214,6 @@ export const calculatorOrder: string[] = [
   'magnetic-force-calculator',
   'moment-of-inertia-calculator',
   'rotational-kinetic-energy-calculator',
-  'angular-momentum-calculator',
   'rc-time-constant-calculator',
   'lc-resonant-frequency-calculator',
   'elastic-collision-calculator',
@@ -223,8 +223,6 @@ export const calculatorOrder: string[] = [
   'molar-heat-capacity-calculator',
   'terminal-velocity-calculator',
   'electric-potential-calculator',
-  'magnetic-flux-calculator',
-  'electromagnetic-induction-calculator',
   'bernoullis-equation-calculator',
   'percentage-calculator',
   'percent-change-calculator',
@@ -608,7 +606,7 @@ export const calculators: CalculatorConfig[] = [
   ...homeCalculators,
   ...autoCalculators,
   ...shoppingCalculators,
-  ...timeCalculators,
+  ...timeCalculators.map((calculator) => calculator.id === ageCalculator.id ? ageCalculator : calculator),
   ...travelCalculators,
   ...workCalculators,
   ...measurementsCalculators,

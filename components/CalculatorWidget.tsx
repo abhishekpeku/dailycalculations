@@ -25,10 +25,10 @@ export const WIDGET_SPLIT = 'grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_
 // card with everything else.
 export const ELEVATED_CARD = 'overflow-hidden rounded-[22px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_30px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/5 dark:ring-white/10';
 
-export function WidgetCard({ children }: { children: ReactNode }) {
+export function WidgetCard({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   return (
     <div className="overflow-hidden rounded-[22px] bg-[#F2F2F7] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_30px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/5 dark:bg-slate-900 dark:ring-white/10">
-      <div className="space-y-5 p-5 sm:p-6">{children}</div>
+      <div className={compact ? 'space-y-3 p-4' : 'space-y-5 p-5 sm:p-6'}>{children}</div>
     </div>
   );
 }

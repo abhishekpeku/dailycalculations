@@ -118,16 +118,16 @@ export default async function HomePage({
 
   return (
     <div className="bg-[#F5F5F7] dark:bg-slate-950">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <section className="grid items-center gap-8 py-6 text-left sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.9fr)] lg:gap-10">
+      <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-4">
+        <section className="grid items-center gap-8 py-4 text-left sm:py-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.9fr)] lg:gap-10 lg:py-4">
           <div className="min-w-0">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#0066CC] dark:text-brand-300">{t('eyebrow')}</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#1D1D1F] dark:text-white sm:text-5xl">{t('headline')}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-[#515154] dark:text-slate-300">
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#1D1D1F] dark:text-white sm:text-5xl lg:mt-3">{t('headline')}</h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#515154] dark:text-slate-300 lg:mt-3">
               {t('subtitle', { count: moreCount })}
             </p>
 
-            <div className="relative mt-8 max-w-xl">
+            <div className="relative mt-8 max-w-xl lg:mt-6">
               <CalculatorSearch
                 calculators={searchItems}
                 searchLabel={tSearch('label')}
@@ -136,7 +136,7 @@ export default async function HomePage({
               />
             </div>
 
-            <p className="mt-5 text-sm text-[#6E6E73] dark:text-slate-400">
+            <p className="mt-5 text-sm text-[#6E6E73] dark:text-slate-400 lg:mt-4">
               {t('tryLabel')}{' '}
               {TRY_LINKS.map((link, index) => (
                 <span key={link.id}>
